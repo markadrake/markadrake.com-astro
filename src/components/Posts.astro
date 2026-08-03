@@ -2,7 +2,8 @@
 import moment from "moment";
 
 // Find all posts
-const allPosts = await Astro.glob("./../pages/posts/**/*.mdx")
+const postModules = import.meta.glob("./../pages/posts/**/*.mdx", { eager: true });
+const allPosts = Object.values(postModules);
 
 // Sort the posts by published data
 allPosts.sort((a, b) => 
@@ -40,7 +41,7 @@ allPosts.map(post => {
 					</a>
 				</li>
 			)}
-		</div>
+		</ul>
 	</div>
 
 )}

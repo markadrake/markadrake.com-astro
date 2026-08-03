@@ -17,12 +17,10 @@ const publishedDateFormatted = moment(publishedDate).utc().format("MMMM Do, YYYY
 
 		<h1 class="heading">{frontmatter.title}</h1>
 
-		<p class="published-date">
-			<time datetime={publishedDate}>
-				<strong>Published:</strong>{" "}
-				{publishedDateFormatted}
-			</time>
-		</p>
+		<time class="published-date" datetime={publishedDate}>
+			<strong>Published:</strong>{" "}
+			{publishedDateFormatted}
+		</time>
 
 		<slot />
 		<ArticleSignOff />

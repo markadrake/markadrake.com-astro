@@ -21,5 +21,8 @@
     "svelte": "^5.56.8",
     "thesvg": "^3.2.15",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "sharp": "^0.35.3"
   }
 }

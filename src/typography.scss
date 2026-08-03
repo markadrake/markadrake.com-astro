@@ -9,7 +9,7 @@ html {
 }
 
 h1, h2, h3, h4, h5, h6,
-p,
+p, time,
 td, dd, dt, dl,
 li {
 	font-size: 1rem;
@@ -17,10 +17,15 @@ li {
 	margin-top: 0;
 }
 
-h1, h2, h3, h4, h5, h6,
-ul, ol,
-p {
-	margin-bottom: var(--margin);
+time {
+	display: block;
+	color: var(--tag-color);
+	font-style: italic;
+}
+
+h1 + time {
+	margin-top: -1rem;
+	margin-bottom: 1rem;
 }
 
 td, dd, dt, dl,
@@ -69,11 +74,10 @@ article > h3,
 	font-weight: bold;
 	max-width: 60ch;
 	line-height: 1.25;
-	margin-top: 3.25rem;
+	margin-top: 2.25rem;
 
 	@media screen and (max-width: 59.99999rem) {
 		font-size: 1.25rem;
-		margin-top: 2.75rem;
 	}
 }
 

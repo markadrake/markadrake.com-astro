@@ -81,6 +81,10 @@ article > h3,
 	}
 }
 
+article > h2 {
+	scroll-margin-top: 6rem;
+}
+
 blockquote {
 	margin: var(--margin) 0;
 	padding: 1rem 0 0.01px 2rem;

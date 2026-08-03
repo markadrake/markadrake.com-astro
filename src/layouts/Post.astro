@@ -1,37 +1,58 @@
 ---
 import Layout from "./Layout.astro";
 import ArticleSignOff from "../components/ArticleSignOff.astro";
+import TopicOutline from "../components/TopicOutline.svelte";
 import moment from "moment";
-const { frontmatter } = Astro.props;
+const { frontmatter, headings = [] } = Astro.props;
 const publishedDate = new Date(frontmatter.published).toUTCString();
 const publishedDateFormatted = moment(publishedDate).utc().format("MMMM Do, YYYY");
+const topicHeadings = headings.filter(({ depth }) => depth === 2);
+const showTopicOutline = frontmatter.showTopicOutline !== false && topicHeadings.length > 0;
 ---
 
 <Layout title={frontmatter.title}>
-	<article>
-		<ul class="tags">
-			{frontmatter.tags.map(tag =>
-				<li>{tag}</li>
-			)}
-		</ul>
+	<div class="post-shell">
+		<article>
+			<ul class="tags">
+				{frontmatter.tags.map(tag =>
+					<li>{tag}</li>
+				)}
+			</ul>
 
-		<h1 class="heading">{frontmatter.title}</h1>
+			<h1 class="heading">{frontmatter.title}</h1>
 
-		<time class="published-date" datetime={publishedDate}>
-			<strong>Published:</strong>{" "}
-			{publishedDateFormatted}
-		</time>
+			<time class="published-date" datetime={publishedDate}>
+				<strong>Published:</strong>{" "}
+				{publishedDateFormatted}
+			</time>
 
-		<slot />
-		<ArticleSignOff />
+			<slot />
+			<ArticleSignOff />
+		</article>
 
-	</article>
+		{showTopicOutline &&
+			<aside class="topic-outline-rail">
+				<TopicOutline headings={topicHeadings} client:media="(min-width: 70rem)" />
+			</aside>
+		}
+	</div>
 </Layout>
 
 <style lang="scss">
+	.post-shell {
+		--topic-outline-gap: clamp(2rem, 4vw, 5rem);
+
+		position: relative;
+	}
+
 	article {
 		max-width: 66ch;
+		width: 100%;
 		margin: auto;
+	}
+
+	.topic-outline-rail {
+		display: none;
 	}
 
 	.tags {
@@ -60,5 +81,19 @@ const publishedDateFormatted = moment(publishedDate).utc().format("MMMM Do, YYYY
 	.published-date {
 		font-size: var(--font-size-small);
 		line-height: var(--line-height-small);
+	}
+
+	@media (min-width: 70rem) {
+		.topic-outline-rail {
+			display: block;
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: calc(50% + 33ch + var(--topic-outline-gap));
+			width: min(
+				18rem,
+				calc(50vw - 33ch - var(--topic-outline-gap) - 1rem)
+			);
+		}
 	}
 </style>

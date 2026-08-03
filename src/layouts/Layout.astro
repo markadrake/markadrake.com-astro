@@ -2,13 +2,16 @@
 import Footer from "../components/Footer.astro";
 import Svgs from "../components/Svgs.astro";
 import Header from "../components/Header.astro";
+import { ClientRouter, fade } from "astro:transitions";
+import { capitalCase } from "case-anything";
 
 export interface Props {
-  title: string;
-  breadcrumbs?: boolean;
+	title: string;
+	breadcrumbs?: boolean;
 }
 
 const { title, breadcrumbs = true } = Astro.props;
+const pathSegments = new URL(Astro.request.url).pathname.split("/").filter(Boolean);
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -18,23 +21,80 @@ const { title, breadcrumbs = true } = Astro.props;
 	<meta name="viewport" content="width=device-width" />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<title>{title}</title>
+	<ClientRouter />
 </head>
 <body>
-	<Header breadcrumbs={breadcrumbs} />
-	<main>
-	<slot />
+	<Header />
+	<main transition:name="page-content" transition:animate={fade({ duration: "0.24s" })}>
+		{breadcrumbs && pathSegments.length > 0 &&
+			<nav class="breadcrumbs" aria-label="Breadcrumb">
+				<ol>
+					<li><a href="/">Home</a></li>
+					{pathSegments.map((segment, index) =>
+						<li>
+							<span aria-hidden="true">/</span>
+							<span aria-current={index === pathSegments.length - 1 ? "page" : undefined}>
+								{capitalCase(segment, { keepSpecialCharacters: false })}
+							</span>
+						</li>
+					)}
+				</ol>
+			</nav>
+		}
+		<slot />
 	</main>
 	<Footer />
 	<Svgs />
 </body>
 </html>
 <style is:global lang="scss">
-@import "./../themes.scss";
-@import "./../typography.scss";
-@import "./../media.scss";
+	@use "./../themes";
+	@use "./../typography";
+	@use "./../media";
 
-  main {
-	max-width: 60rem;
-	margin: auto;
-  }
+	body {
+		margin: 0;
+		padding-top: 5.5rem;
+	}
+
+	main {
+		box-sizing: border-box;
+		width: calc(100% - 2rem);
+		max-width: 60rem;
+		margin: auto;
+	}
+
+	.breadcrumbs {
+		max-width: 66ch;
+		margin: 0 auto 0.75rem;
+		color: var(--foreground);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.09em;
+		line-height: 1.4;
+		text-transform: uppercase;
+		opacity: 0.58;
+
+		ol {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.25rem 0.45rem;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		li {
+			display: flex;
+			gap: 0.45rem;
+			margin: 0;
+			font-size: inherit;
+			line-height: inherit;
+		}
+
+		a,
+		a:visited {
+			color: inherit;
+		}
+	}
 </style>

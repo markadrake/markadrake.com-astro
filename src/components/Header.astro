@@ -1,168 +1,113 @@
 ---
-import Breadcrumbs from "./../components/Breadcrumbs.astro";
+import { svg as linkedinSvg } from "thesvg/linkedin";
+import { variants as youtubeVariants } from "thesvg/youtube";
 
-export interface Props {
-	breadcrumbs: boolean;
-}
-
-const { breadcrumbs = true } = Astro.props;
+const showYouTubeSocial = false;
 ---
 
-<header class:list={[{"home": !breadcrumbs}]}>
-
-	<nav>
-		<ul>
-			<li class="logo">
-				<a href="/">
-					<svg aria-label="Mark Drake"><use href="#icon-logo"></use></svg>
-					{ !breadcrumbs &&
-						<p>
-							<span>Web Development,</span>
-							<span>Extended Reality,</span>
-							<span>&amp; Dangerously Free Speech</span>
-						</p>
-					}
-				</a>
-			</li>
-			{ breadcrumbs &&
-				<Breadcrumbs />
-			}
-		</ul>
+<header transition:persist="site-header">
+	<nav aria-label="Primary navigation">
+		<a class="identity" href="/">Mark Drake</a>
 	</nav>
 
-	<aside>
+	<nav class="socials" aria-label="Social media">
 		<ul>
-			{ !breadcrumbs &&
-				<li style="margin-right:1rem">Follow Mark Drake at:</li>
+			{ showYouTubeSocial &&
+				<li>
+					<a href="https://www.youtube.com/@themarkdrake" aria-label="YouTube" style="color: var(--social-youtube)" target="_blank">
+						<span class="social-icon" set:html={youtubeVariants.mono}></span>
+					</a>
+				</li>
 			}
 			<li>
-				<a href="https://x.com/themarkdrake" style="color: var(--social-twitter)" target="_blank">
-					<svg aria-label="x"><use href="#icon-x"></use></svg>
+				<a href="https://www.linkedin.com/in/themarkdrake/" aria-label="LinkedIn" style="color: var(--social-linkedin)" target="_blank">
+					<span class="social-icon" set:html={linkedinSvg}></span>
 				</a>
 			</li>
-			<li>
-				<a href="https://www.youtube.com/@themarkdrake" style="color: var(--social-youtube)" target="_blank">
-					<svg aria-label="youtube"><use href="#icon-youtube"></use></svg>
-				</a>
-			</li>
-			<li>
-				<a style="color: var(--social-rumble)" target="_blank">
-					<svg aria-label="rumble"><use href="#icon-rumble"></use></svg>
-				</a>
-			</li>
-		</ul>	
-	</aside>
-
+		</ul>
+	</nav>
 </header>
 
 <style lang="scss">
 header {
-	max-width: 60rem;
-	margin: 3rem auto;
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 100;
+	box-sizing: border-box;
 	display: flex;
-	justify-content: space-between;
-}
-
-.logo {
-
-	> a {
-		color: var(--foregroundnpm );
-		text-decoration: none;
-		display: flex;
-
-		&:visited {
-			color: var(--foregroundnpm );
-		}
-
-		p {
-			margin: 0;
-			display: flex;
-			flex-direction: column;
-			line-height: 26.6666666667px;
-			font-weight: 700;
-		}
-	}
-
-	svg {
-		display: block;
-		height: 80px;
-		width: 80px;
-		margin-right: 1rem;
-	}
-}
-
-nav {
-	font-size: 1rem;
-	line-height: 1;
-	max-width: 60rem;
-	margin-bottom: 2rem;
-
-	> ol,
-	> ul {
-		display: flex;
-		align-items: center;
-		padding: 0;
-		list-style: none;
-		list-style: none;
-		margin: 0;
-		
-		> li {
-			flex-grow: 0;
-			flex-shrink: 0;
-			margin: 0;
-
-			+ li {
-				margin-left: 1rem;
-			}
-		}
-
-		ul {
-			display: none;
-		}
-	}
-}
-
-aside {
-	ul {
-		list-style: none;
-		display: flex;
-		align-items: center;
-		padding: 0;
-		margin: 0;
-
-		li {
-			margin: 0;
-		}
-
-		svg {
-			width: 3rem;
-			height: 3rem;
-			padding: .5rem;
-			box-sizing: border-box;
-			display: block;
-		}	
-
-		a {
-			> svg {
-				color: var(--foreground);
-			}
-
-			&:hover,
-			&:focus {
-				> svg {
-					color: unset;
-				}
-			}
-
-		}
-	}
-}
-
-/*
-	For the home page only, we drop each column to it's own row and center align them.
-*/
-header.home {
-	flex-direction: column;
 	align-items: center;
+	gap: 0.25rem;
+	width: 100%;
+	min-height: 3.5rem;
+	padding: 0.375rem clamp(0.75rem, 3vw, 1.5rem);
+	border-bottom: 1px solid var(--borders);
+	background: var(--background);
+	background: color-mix(in srgb, var(--background) 92%, transparent);
+	box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.06);
+	backdrop-filter: blur(0.75rem);
+}
+
+.identity {
+	display: block;
+	padding: 0.5rem 0.375rem;
+	color: var(--foreground);
+	font-weight: 700;
+	letter-spacing: 0.025em;
+	line-height: 1;
+	text-decoration: none;
+	white-space: nowrap;
+
+	&:visited {
+		color: var(--foreground);
+	}
+}
+
+.socials {
+	ul {
+		display: flex;
+		align-items: center;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		margin: 0;
+	}
+
+	.social-icon {
+		display: block;
+		box-sizing: border-box;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0.625rem;
+
+		:global(svg) {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+
+		:global(path) {
+			fill: currentColor;
+		}
+	}
+
+	a > .social-icon {
+		color: var(--foreground);
+	}
+
+	a:hover > .social-icon,
+	a:focus-visible > .social-icon {
+		color: unset;
+	}
+}
+
+.identity:focus-visible,
+.socials a:focus-visible {
+	outline: 2px solid var(--foreground-link);
+	outline-offset: 2px;
+	border-radius: 0.2rem;
 }
 </style>

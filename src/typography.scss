@@ -23,9 +23,9 @@ time {
 	font-style: italic;
 }
 
-h1 + time {
+article > h1 + time {
 	margin-top: -1rem;
-	margin-bottom: 1rem;
+	margin-bottom: 2rem;
 }
 
 td, dd, dt, dl,

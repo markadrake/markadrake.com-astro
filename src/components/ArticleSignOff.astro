@@ -1,0 +1,84 @@
+<footer class="article-sign-off" aria-label="About the author">
+	<div class="author-summary">
+		<img class="avatar" src="/assets/mark-drake.jpg" alt="" width="104" height="96" loading="lazy" />
+		<div class="author-details">
+			<p class="author-label">Article by</p>
+			<p class="author-name" rel="author">Mark Drake</p>
+		</div>
+	</div>
+	<div class="author-bio">
+		<p>
+			Mark has more than a decade of experience architecting enterprise web, mobile, and
+			XR platforms. He helps organizations turn complex requirements into scalable,
+			maintainable solutions that balance technical rigor with real-world constraints.
+		</p>
+	</div>
+</footer>
+
+<style lang="scss">
+.article-sign-off {
+	--card-border: rgba(255, 255, 255, 0.15);
+
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1rem;
+	box-sizing: border-box;
+	width: 100%;
+	margin-top: 4rem;
+	padding: 1.5rem;
+	border: 1px solid var(--card-border);
+	border-radius: 0.75rem;
+	background: #191919;
+	color: #f5f5f5;
+	box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.18);
+	overflow: hidden;
+}
+
+.author-summary {
+	display: grid;
+	grid-template-columns: 4.5rem minmax(0, 1fr);
+	align-items: center;
+	gap: 1rem;
+}
+
+.author-details {
+	min-width: 0;
+}
+
+.author-name,
+.author-label,
+.author-bio p {
+	margin: 0;
+}
+
+.author-name {
+	font-weight: 700;
+}
+
+.author-label {
+	color: rgba(255, 255, 255, 0.68);
+	font-size: 0.875rem;
+}
+
+.avatar {
+	display: block;
+	width: 4.5rem;
+	height: 4.5rem;
+	margin-block: 0;
+	border-radius: 1.25rem;
+	object-fit: cover;
+}
+
+.author-bio {
+	display: flex;
+	align-items: center;
+	font-size: var(--font-size-small);
+	line-height: var(--line-height-small);
+}
+
+.author-bio p {
+	font-size: inherit;
+	line-height: inherit;
+}
+
+</style>

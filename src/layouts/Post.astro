@@ -1,5 +1,6 @@
 ---
 import Layout from "./Layout.astro";
+import ArticleSignOff from "../components/ArticleSignOff.astro";
 import moment from "moment";
 const { frontmatter } = Astro.props;
 const publishedDate = new Date(frontmatter.published).toUTCString();
@@ -8,20 +9,23 @@ const publishedDateFormatted = moment(publishedDate).utc().format("MMMM Do, YYYY
 
 <Layout title={frontmatter.title}>
 	<article>
-		<h1 class="heading">{frontmatter.title}</h1>
-
-		<time datetime={publishedDate}>
-			<strong>Published:</strong>
-			{publishedDateFormatted}
-		</time>
-
 		<ul class="tags">
-			{frontmatter.tags.map(tag => 
+			{frontmatter.tags.map(tag =>
 				<li>{tag}</li>
 			)}
 		</ul>
 
+		<h1 class="heading">{frontmatter.title}</h1>
+
+		<p class="published-date">
+			<time datetime={publishedDate}>
+				<strong>Published:</strong>{" "}
+				{publishedDateFormatted}
+			</time>
+		</p>
+
 		<slot />
+		<ArticleSignOff />
 
 	</article>
 </Layout>
@@ -34,8 +38,8 @@ const publishedDateFormatted = moment(publishedDate).utc().format("MMMM Do, YYYY
 
 	.tags {
 		display: flex;
-		justify-content: flex-end;
-		margin: 0;
+		justify-content: flex-start;
+		margin: 0 0 1rem;
 		padding: 0;
 		list-style: none;
 
@@ -43,12 +47,20 @@ const publishedDateFormatted = moment(publishedDate).utc().format("MMMM Do, YYYY
 			display: inline-block;
 			margin: 0;
 			padding: 0.25rem 0.5rem;
-			border: 1px solid;
+			border: 1px solid var(--tag-color);
 			border-radius: 0.25rem;
+			color: var(--tag-color);
+			font-size: var(--font-size-small);
+			line-height: var(--line-height-small);
 
 			+ li {
 				margin-left: 0.5rem;
 			}
 		}
+	}
+
+	.published-date {
+		font-size: var(--font-size-small);
+		line-height: var(--line-height-small);
 	}
 </style>

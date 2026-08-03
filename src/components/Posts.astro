@@ -3,7 +3,7 @@ import moment from "moment";
 
 // Find all posts
 const postModules = import.meta.glob("./../pages/posts/**/*.mdx", { eager: true });
-const allPosts = Object.values(postModules);
+const allPosts = Object.values(postModules).filter(post => !post.frontmatter.draft);
 
 // Sort the posts by published data
 allPosts.sort((a, b) => 
@@ -50,6 +50,10 @@ allPosts.map(post => {
 
 	.calendar-year {
 		border-top: 3px solid var(--borders);
+
+		&:first-of-type {
+			border-top: 0;
+		}
 	}
 
 	.billboard {

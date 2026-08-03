@@ -1,22 +1,64 @@
 ---
 import { capitalCase } from "case-anything";
 
-const location = Astro.request.url.split("/");
+const pathSegments = new URL(Astro.request.url).pathname.split("/").filter(Boolean);
 ---
 
-<li>
-	<a href="/">Home</a>
-</li>
-
-{location.slice(3, location.length - 1).map(path => 
-	<li>&rarr;</li>
-	<li>
-		<a href="/">{capitalCase(path, { keepSpecialCharacters: false })}</a>
-	</li>
-)}
+<nav aria-label="Breadcrumb">
+	<ol>
+		<li><a href="/">Home</a></li>
+		{pathSegments.map((segment, index) =>
+			<li>
+				<span aria-hidden="true">/</span>
+				<span aria-current={index === pathSegments.length - 1 ? "page" : undefined}>
+					{capitalCase(segment, { keepSpecialCharacters: false })}
+				</span>
+			</li>
+		)}
+	</ol>
+</nav>
 
 <style lang="scss">
-	li + li {
-		margin-left: 0.25rem;
+	nav {
+		overflow: hidden;
+		color: var(--foreground);
+		font-size: 0.75rem;
+		line-height: 1.25;
+		opacity: 0.68;
+	}
+
+	ol {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		white-space: nowrap;
+	}
+
+	li {
+		display: flex;
+		min-width: 0;
+		gap: 0.4rem;
+		margin: 0;
+		font-size: inherit;
+		line-height: inherit;
+
+		&:last-child {
+			overflow: hidden;
+		}
+	}
+
+	[aria-current="page"] {
+		overflow: hidden;
+		font-weight: 700;
+		text-overflow: ellipsis;
+	}
+
+	a,
+	a:visited {
+		color: inherit;
 	}
 </style>

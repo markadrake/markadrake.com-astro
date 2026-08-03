@@ -1,17 +1,13 @@
 ---
-import Footer from "../components/Footer.astro";
 import Svgs from "../components/Svgs.astro";
 import Header from "../components/Header.astro";
 import { ClientRouter, fade } from "astro:transitions";
-import { capitalCase } from "case-anything";
 
 export interface Props {
 	title: string;
-	breadcrumbs?: boolean;
 }
 
-const { title, breadcrumbs = true } = Astro.props;
-const pathSegments = new URL(Astro.request.url).pathname.split("/").filter(Boolean);
+const { title } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -26,24 +22,8 @@ const pathSegments = new URL(Astro.request.url).pathname.split("/").filter(Boole
 <body>
 	<Header />
 	<main transition:name="page-content" transition:animate={fade({ duration: "0.24s" })}>
-		{breadcrumbs && pathSegments.length > 0 &&
-			<nav class="breadcrumbs" aria-label="Breadcrumb">
-				<ol>
-					<li><a href="/">Home</a></li>
-					{pathSegments.map((segment, index) =>
-						<li>
-							<span aria-hidden="true">/</span>
-							<span aria-current={index === pathSegments.length - 1 ? "page" : undefined}>
-								{capitalCase(segment, { keepSpecialCharacters: false })}
-							</span>
-						</li>
-					)}
-				</ol>
-			</nav>
-		}
 		<slot />
 	</main>
-	<Footer />
 	<Svgs />
 </body>
 </html>
@@ -54,7 +34,7 @@ const pathSegments = new URL(Astro.request.url).pathname.split("/").filter(Boole
 
 	body {
 		margin: 0;
-		padding-top: 5.5rem;
+		padding-bottom: 5.5rem;
 	}
 
 	main {
@@ -62,39 +42,6 @@ const pathSegments = new URL(Astro.request.url).pathname.split("/").filter(Boole
 		width: calc(100% - 2rem);
 		max-width: 60rem;
 		margin: auto;
-	}
-
-	.breadcrumbs {
-		max-width: 66ch;
-		margin: 0 auto 0.75rem;
-		color: var(--foreground);
-		font-size: 0.7rem;
-		font-weight: 700;
-		letter-spacing: 0.09em;
-		line-height: 1.4;
-		text-transform: uppercase;
-		opacity: 0.58;
-
-		ol {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 0.25rem 0.45rem;
-			margin: 0;
-			padding: 0;
-			list-style: none;
-		}
-
-		li {
-			display: flex;
-			gap: 0.45rem;
-			margin: 0;
-			font-size: inherit;
-			line-height: inherit;
-		}
-
-		a,
-		a:visited {
-			color: inherit;
-		}
+		padding-top: clamp(1.5rem, 5vw, 3rem);
 	}
 </style>

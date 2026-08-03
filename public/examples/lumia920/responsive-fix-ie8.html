@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+<!--
+	Recovered from the Wayback Machine (https://web.archive.org/web/20140111063113/http://www.markadrake.com/examples/lumia920/responsive-fix-ie8.html).
+	Originally hosted at http://www.markadrake.com/examples/lumia920/responsive-fix-ie8.html; the live copy no longer exists.
+-->
+<meta charset="utf-8">
+<title>Responsive Design Example</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=8"/>
+<script language="javascript">
+(function() {
+	if ("-ms-user-select" in document.documentElement.style &&
+		(navigator.userAgent.match(/IEMobile\/10\.0/) ||
+		navigator.userAgent.match(/ZuneWP7/) ||
+		navigator.userAgent.match(/WPDesktop/))) {
+		var msViewportStyle = document.createElement("style");
+		msViewportStyle.appendChild(
+			document.createTextNode("@-ms-viewport{width:auto!important}")
+		);
+		document.getElementsByTagName("head")[0].appendChild(msViewportStyle);
+	}
+})();
+</script>
+</head>
+
+<body>
+<header>
+	<h1>View this in your Nokia Lumia 920</h1>
+	<p>Nav Menu:</p>
+	<nav>
+		<ul>
+			<li><a href="#">Fake Link</a></li>
+			<li><a href="#">Fake Link</a></li>
+			<li><a href="#">Fake Link</a></li>
+			<li><a href="#">Fake Link</a></li>
+		</ul>
+	</nav>
+</header>
+<script language="javascript">
+document.write(navigator.userAgent);
+</script>
+</body>
+</html>

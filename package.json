@@ -19,6 +19,7 @@
     "astro-expressive-code": "^0.44.1",
     "case-anything": "^2.1.11",
     "moment": "^2.29.4",
+    "remark-github-blockquote-alert": "^2.1.0",
     "sass": "^1.62.1",
     "svelte": "^5.56.8",
     "thesvg": "^3.2.15",

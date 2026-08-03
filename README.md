@@ -22,3 +22,15 @@ Fence options include:
 - `{2}` or `{2-4}` highlights specific lines.
 - `startLineNumber=10` changes the first displayed line number.
 - `showLineNumbers=false` disables line numbers for an individual block.
+
+## Callouts
+
+Markdown and MDX support GitHub-flavored alert callouts (via `remark-github-blockquote-alert`),
+using the same `> [!TYPE]` blockquote syntax GitHub renders in READMEs and PRs:
+
+```md
+> [!NOTE]
+> Useful information that readers should know, even when skimming.
+```
+
+Available types: `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`.

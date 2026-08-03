@@ -11,7 +11,7 @@ I recently had the pleasure of implementing a responsive design for a SharePoint
 
 For responsive design you have two choices, one is the non-standards but widely-used and adopted viewport meta tag. The other option is to use the latest W3C draft for CSS Device Adapation using the @viewport rule. In an effort to always use the more standards-compliant method and to future-proof our designs we use both methods when implementing responsive sites.
 
-```
+```css
 @-webkit-viewport {width:device-width;}
 @-moz-viewport {width:device-width;}
 @-ms-viewport {width:device-width;}
@@ -32,7 +32,7 @@ With a little JavaScript we should be able to fix the issue. While we wait for M
 
 Here is the JavaScript featured on github by Matt Stow:
 
-```
+```js
 (function() {
  if ("-ms-user-select" in document.documentElement.style && navigator.userAgent.match(/IEMobile\/10\.0/)) {
  var msViewportStyle = document.createElement("style");
@@ -42,7 +42,7 @@ Here is the JavaScript featured on github by Matt Stow:
  document.getElementsByTagName("head")[0].appendChild(msViewportStyle);
  }
  })();
- ```
+```
 
 I added my JS, why doesn't this work?
 Unfortunately for me, my troubleshooting didn't stop here. After applying the recommended changes to my CSS files and JS files the site was still displaying the desktop view. After some back and forth trial and error I decided to check my navigator.userAgent string on the Lumia 920, just to verify the JS "fix" would run - and to my surprise I had a totally different user agent value then the above bloggers.
@@ -109,7 +109,7 @@ The only thing you can do to detect a WP device is to use multiple or statements
 
 I've updated the JS code to the following:
 
-```
+```js
 (function() {
  if ("-ms-user-select" in document.documentElement.style &&
  (navigator.userAgent.match(/IEMobile/) ||

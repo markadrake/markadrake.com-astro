@@ -19,7 +19,7 @@ The error details mention that the method ‘**addEventListener**‘ is not supp
 
 Some, or most or all, of Microsoft’s JavaScript code relies on browser detection. Instead of using the preferred way of detecting features, they assigned a number of variables to store information on the browser being used. If you were to view the source of this error page, before clicking “Start Over” or “Close” you could find the following values defined in the source code:
 
-```
+```js
 UserAgentInfo.strBrowser = 3;
 UserAgentInfo.strBrowserType = 8;
 UserAgentInfo.intBrowserRmj = 11;
@@ -29,7 +29,7 @@ Armed with this information it was just a matter of time until I found the culpr
 
 It’s always best to test if something is defined by using <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof">JavaScript’s typeof operator</a> and comparing it to what it should be – in this case a function. Or use a feature detection library that does it for you – like <a href="http://modernizr.com/">Modernizr</a>.
 
-```
+```js
 if (typeof yourFunctionName == 'function') {
 	yourFunctionName();
 }
@@ -44,7 +44,7 @@ Anyone concerned with IE11 &amp; SharePoint 2010 (2007?) compatibility  and exp
 1. Update Core.js manually in the hive (**not recommended**).
 1. Add this little bit of code to the bottom of your Master Page, just before the closing &lt;body&gt; tag (**recommended**):
 
-```
+```html
 <script language="javascript">
 /* IE11 Fix for SP2010 */
 if (typeof UserAgentInfo.strBrowser !== 'undefined' && !window.addEventListener) {

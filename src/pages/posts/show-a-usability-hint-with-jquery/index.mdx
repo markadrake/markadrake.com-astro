@@ -19,7 +19,7 @@ Determine your HTML & CSS
 
 Now determine what your HTML structure will be for the overlay. I've gone with this (make sure you update your img path):
 
-```
+```html
 <div class="tip swipe">
 	<img src="/path/to/ux-hint-swipe.png"/>
 </div>
@@ -27,7 +27,7 @@ Now determine what your HTML structure will be for the overlay. I've gone with t
 
 Apply some CSS. Remember that the image has a transparent background, so we'll need to add some styling to it as well. Here is some sample CSS to get you started:
 
-```
+```css
 .swipeable {
 	position:relative;
 }
@@ -71,7 +71,7 @@ Now we are at a branching point. I suggested above you can either perform these 
 
 So for our slideshow container, or any element where we've enabled swiping we first have to identify it. Let's assume all of these elements share a class name like swipeable. We can use this as a selector in our jQuery script.
 
-```
+```js
 function displaySwipeTip(){
  
 	var e = $('<div class="tip swipe"><img src="ux-hint-swipe.png"/></div>');
@@ -93,7 +93,7 @@ function displaySwipeTip(){
 
 Then all we need to do is call our function displaySwipeTip() on page load. If you are using jQuery, you more than likely have a DOM ready event where you put your function calls:
 
-```
+```js
 $(document).ready(function(){
 
 	// your existing code... 

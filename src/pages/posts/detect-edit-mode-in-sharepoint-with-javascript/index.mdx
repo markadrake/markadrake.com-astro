@@ -13,7 +13,7 @@ In cases like these it’s good to setup a bool variable and test whether you ar
 
 The following call will return true if you are in edit mode, or false if you are in view mode:
 
-```
+```js
 var InEditMode = SP.Ribbon.PageState.Handlers.isInEditMode();
 ```
 
@@ -21,7 +21,7 @@ var InEditMode = SP.Ribbon.PageState.Handlers.isInEditMode();
 
 Since ‘SP’ doesn’t exist we’ll need to use a little more JavaScript to detect whether the page is in edit mode or not. Here is a method that will work for SharePoint 2007 in the same way. This call will return true if you are in edit mode, or false if you are in view mode.
 
-```
+```js
 var InEditMode = (document.getElementById('MSOLayout_InDesignMode').value == 1) ? true : false;
 ```
 
@@ -30,7 +30,7 @@ In case you are worried about upgrading or moving your JavaScript files from 200
 ## Next Steps
 Before your UI calls or UI functions – perform a quick logic test. If the value of InEditMode is false, proceed with the rest of the script:
 
-```
+```js
 if(!InEditMode){
 	...
 }

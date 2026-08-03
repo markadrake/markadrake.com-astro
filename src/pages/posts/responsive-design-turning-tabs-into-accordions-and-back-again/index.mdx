@@ -11,7 +11,7 @@ Many of the sites I work on utilize the jQuery and jQuery UI library for display
 
 It’s pretty simple so I’ll get straight to the code. On your site **you’ll already have HTML code that looks like this** to create your tabs:
 
-```
+```html
 <div class="tabs">
 	<ul>
 		<li><a href="#tabs-1">Example Tab</a></li>
@@ -26,7 +26,7 @@ It’s pretty simple so I’ll get straight to the code. On your site **you’ll
 
 You may already be using a function in your own code that is called on window resize, but here is a quick example of how to **attach a function to the window resize event**:
 
-```
+```js
 $(document).ready(function(){
 	// event handler for window resize
 	$(window).resize(function(e){
@@ -38,7 +38,7 @@ $(document).ready(function(){
 
 Then I define my updateUI function, which **will test for a mobile breakpoint  **and will call functions I create to either **change tabs to accordions** (for mobile) or **change accordions to tabs** (for desktop):
 
-```
+```js
 // event handler for window resize
 function updateUI(){
  

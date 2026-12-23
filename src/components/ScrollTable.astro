@@ -1,0 +1,26 @@
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table">
+	<slot />
+</div>
+
+<style lang="scss">
+	/* Wide tables scroll on their own instead of widening the page. */
+	.scroll-table {
+		margin: 2rem 0;
+		overflow-x: auto;
+
+		:global(table) {
+			min-width: 36rem;
+			border-collapse: collapse;
+			font-size: var(--font-size-small);
+			line-height: var(--line-height-small);
+		}
+
+		:global(th),
+		:global(td) {
+			padding: 0.75rem 0.75rem 0.75rem 0;
+			border-bottom: 1px solid var(--borders);
+			text-align: left;
+			vertical-align: top;
+		}
+	}
+</style>

@@ -1,0 +1,282 @@
+---
+layout: "./../../../layouts/Post.astro"
+title: "Use Your 2x Claude Usage to Shore Up Your Git Repos Before the New Year!"
+published: "2026-12-23"
+tags: [ "GitHub", "Security", "Claude" ]
+---
+
+import ScrollTable from "./../../../components/ScrollTable.astro";
+
+<img src="/assets/claude-opus-sonnet-5-6.webp" alt="Claude Opus 5.6 and Claude Sonnet 5.6 side by side: a close-up of an iridescent beetle and a blue print of leaf veins" width="2000" height="960" />
+
+Claude's holiday promotion doubles your usage through January 3, 2027. Here's a good way to spend it: have Claude Code add the safety checks your repos have been missing. Most take a few lines, and they keep working long after the promotion ends.
+
+## Start here
+
+Paste this into Claude Code:
+
+```text
+Look at my active GitHub repos with the gh CLI. Change nothing yet.
+For each repo, tell me:
+- Does a workflow run on every pull request?
+- Does it run the tests, or only the build?
+- Does anything scan for leaked secrets or vulnerable dependencies?
+- Are Dependabot alerts on, and how many are open?
+- Does the main branch require those checks to pass before merging?
+Show one table, then the three things I should fix first.
+```
+
+Common surprises: alerts that are switched off, hundreds of tests that no workflow ever runs, and failing checks that don't stop a merge.
+
+## What to add, in order
+
+1. **Turn on Dependabot alerts.** GitHub compares your dependencies with its list of known vulnerabilities (CVEs) and tells you about matches. It's a switch in Settings, included in every plan. It doesn't know whether your code uses the vulnerable part, so expect some noise.
+2. **Run build, tests, and lint on every pull request.** Use one job with the same name in every repo, such as "Quality Gates". Everything below plugs into it.
+3. **Require that job before merging.** Without this, a failed check is only advice. Decide on purpose whether admins can skip it. Private repos on a free plan can't use branch rules.
+4. **Scan for secrets.** `gitleaks` reads your whole git history for passwords and keys, in any language. Replace any key it finds. Deleting the line isn't enough, because the key stays in the history.
+5. **Scan for vulnerable dependencies.** Fail the pull request when a dependency has a known problem, and keep a dated exceptions file for the ones you can't fix yet.
+6. **Repeat that scan every week.** It catches problems announced while nobody is opening pull requests.
+7. **Let Dependabot open update pull requests.** Group them so you get one a week. Do this after your tests run on pull requests, because the tests tell you whether an update is safe.
+8. **Pin third-party actions to an exact commit.** A tag such as `v7` can be moved to different code. A full commit ID can't. Start with release workflows, because they hold your signing keys and publishing rights.
+
+## What a weekly scan is
+
+GitHub can run a workflow on a timer, with nobody pushing code. A weekly vulnerability scan matters because code you haven't touched in months can become vulnerable overnight, when someone finds a flaw in a library you already shipped.
+
+Good to know:
+
+- It runs only from the default branch, so it starts after you merge it.
+- Failure notices go to whoever created the workflow or last changed its schedule, depending on their notification settings.
+- It can start late when GitHub is busy.
+- In public repos, GitHub turns it off after 60 days without activity.
+
+## When there's no fix and you still need to ship
+
+1. **Does it affect us?** Many CVEs are in a feature you don't use, or one an attacker can't reach.
+2. **Can we avoid it?** Turn off the feature, block the bad input, or limit who can connect.
+3. **Can we replace it?** Switch libraries, or use a patched copy for now. Worth it for serious problems.
+4. **Accept it, with a date.** Record the CVE, the reason, who approved it, and when it expires. Then ship.
+
+The date matters. Without one, exceptions are forgotten. Ninety days is a sensible maximum.
+
+**Hold the release** when the problem is serious, an attacker can reach it, and there's no workaround.
+
+## Which scanner for which language
+
+<ScrollTable>
+
+| Language | Use | Exceptions | Watch for |
+|---|---|---|---|
+| Go | `govulncheck` | Script and text file below | Reports only problems in code you call, including in Go itself |
+| TypeScript, JavaScript | `osv-scanner` | `osv-scanner.toml`, with a date | Flags build tools too. Needs a lock file |
+| C# and .NET | NuGet audit, built into restore | `NuGetAuditSuppress`, with no expiration date | Only warns until you turn the warnings into errors. Before .NET 10, set `NuGetAuditMode` to `all` |
+| Python | `osv-scanner` | `osv-scanner.toml`, with a date | Reads `requirements.txt`, `poetry.lock`, `uv.lock`, and others |
+| Kotlin, Java (Gradle) | `osv-scanner` | `osv-scanner.toml`, with a date | Turn on Gradle dependency locking first |
+| Rust | `osv-scanner` | `osv-scanner.toml`, with a date | Reads `Cargo.lock` |
+| Swift | `osv-scanner` | `osv-scanner.toml`, with a date | Reads `Package.resolved`, though its documentation doesn't list it |
+
+</ScrollTable>
+
+## Have Claude set it up
+
+Run this one repo at a time:
+
+```text
+Set up safety checks in this repo.
+1. One job named "Quality Gates" that runs on every pull request: build, tests,
+   lint, a gitleaks scan of the full history, and a vulnerability scan with the
+   right tool for this language.
+2. An exceptions file for vulnerabilities with no fix yet. Each entry needs an
+   ID, a reason, an approver, and an expiration date at most 90 days away.
+   Expired entries must fail the check.
+3. A second workflow that repeats the vulnerability scan every Monday.
+Run every command locally first. Prove that the scan fails on a known vulnerable
+dependency, and that it fails when the scanner itself crashes.
+Show me the changes before you open a pull request. Ask before changing any
+repo settings.
+```
+
+## Copy these
+
+The versions shown were current in December 2026.
+
+### Secret scan step, any language
+
+```yaml
+# The checkout step needs "fetch-depth: 0" to read the whole history.
+- name: Scan for secrets
+  run: |
+    go install github.com/zricethezav/gitleaks/v8@v8.30.1
+    "$(go env GOPATH)/bin/gitleaks" git --no-banner --redact .
+```
+
+### Weekly scan for Go: `.github/workflows/weekly-vulnerability-scan.yml`
+
+```yaml
+name: Weekly Vulnerability Scan
+
+on:
+  schedule:
+    - cron: '0 13 * * 1'   # Mondays at 13:00 UTC
+  workflow_dispatch:       # allow manual runs
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+          .github/scan-vulnerabilities.sh
+```
+
+### Grouped weekly updates: `.github/dependabot.yml`
+
+```yaml
+version: 2
+updates:
+  - package-ecosystem: gomod   # or npm, nuget, pip, gradle, cargo
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      all:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+```
+
+### Exception for osv-scanner: `osv-scanner.toml`
+
+```toml
+# Goes in the same folder as the lock file.
+[[IgnoredVulns]]
+id = "GHSA-xxxx-xxxx-xxxx"
+effectiveUntil = 2027-03-01
+reason = "Approved by Jane Doe. Build tool only; waiting for 4.2.1"
+```
+
+### Exceptions for Go: `.github/vulnerability-exceptions.txt`
+
+```text
+# Known vulnerabilities we have decided to ship with for now.
+#
+# Only for a vulnerability that has no fix yet, or whose fix we cannot take yet.
+# First check whether it affects us and whether a setting can avoid it.
+#
+# One per line:  ID | expires | approved by | reason
+#   ID           the GO-YYYY-NNNN number the scan prints
+#   expires      YYYY-MM-DD, at most 90 days away; after it the scan fails again
+#   approved by  the person who accepted the risk
+#   reason       why it is safe enough to ship, and what we are waiting for
+#
+# Example:
+#   GO-2027-0001 | 2027-03-31 | Jane Doe | Only reachable by signed-in staff; waiting for v1.2.4
+```
+
+### Scan script for Go: `.github/scan-vulnerabilities.sh`
+
+Make it executable with `chmod +x`.
+
+```bash
+#!/usr/bin/env bash
+# Fails when the program calls code with a known vulnerability, unless
+# vulnerability-exceptions.txt accepts it and that exception has not expired.
+# Needs govulncheck and jq. Run from the repository root.
+set -euo pipefail
+
+exceptions="${1:-.github/vulnerability-exceptions.txt}"
+max_days=90
+
+today="$(date -u +%Y-%m-%d)"
+# GNU date (CI) and BSD date (macOS) add days differently.
+latest="$(date -u -d "+${max_days} days" +%Y-%m-%d 2>/dev/null || date -u -v+${max_days}d +%Y-%m-%d)"
+
+trim() { sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//' <<<"$1"; }
+
+# Read the exceptions first, so that a mistake in the file always shows.
+if [ ! -r "$exceptions" ]; then
+  echo "error: cannot read $exceptions"
+  exit 1
+fi
+bad=0
+accepted=""
+expired=""
+line_number=0
+while IFS= read -r line || [ -n "$line" ]; do
+  line_number=$((line_number + 1))
+  line="$(trim "$line")"
+  case "$line" in '' | '#'*) continue ;; esac
+
+  IFS='|' read -r id expires approver reason <<<"$line"
+  id="$(trim "$id")"
+  expires="$(trim "${expires:-}")"
+  if ! [[ "$id" =~ ^GO-[0-9]{4}-[0-9]+$ && "$expires" =~ ^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$ ]] ||
+    [ -z "$(trim "${approver:-}")" ] || [ -z "$(trim "${reason:-}")" ]; then
+    echo "error: $exceptions line $line_number is not 'ID | YYYY-MM-DD | approved by | reason'"
+    bad=1
+  elif [[ "$expires" > "$latest" ]]; then
+    echo "error: $exceptions line $line_number: $id expires $expires, more than $max_days days away"
+    bad=1
+  elif [[ "$expires" < "$today" ]]; then
+    expired="$expired $id"
+  else
+    accepted="$accepted $id"
+  fi
+done <"$exceptions"
+[ "$bad" -eq 0 ] || exit 1
+
+# In JSON mode govulncheck succeeds even when it finds something, so a failure
+# here means the scan itself did not work.
+report="$(govulncheck -format json ./...)"
+
+# Only findings whose trace starts at a function are code the program calls.
+called="$(jq -rs '[.[].finding | select(. != null and .trace[0].function != null) | .osv] | unique | join(" ")' <<<"$report")"
+
+failed=0
+for id in $called; do
+  about="$(jq -rs --arg id "$id" '[.[].osv | select(. != null and .id == $id)][0] | "\(.summary // "no summary") (\((.aliases // []) | join(", ")))"' <<<"$report")"
+  case " $accepted " in
+  *" $id "*)
+    echo "accepted: $id $about"
+    continue
+    ;;
+  esac
+  case " $expired " in
+  *" $id "*) echo "FAILED, exception expired: $id $about" ;;
+  *) echo "FAILED: $id $about" ;;
+  esac
+  failed=1
+done
+
+for id in $accepted $expired; do
+  case " $called " in
+  *" $id "*) ;;
+  *) echo "note: $id is no longer found; remove it from $exceptions" ;;
+  esac
+done
+
+if [ "$failed" -ne 0 ]; then
+  echo
+  govulncheck ./... || true
+  exit 1
+fi
+echo "No vulnerabilities that need action."
+```
+
+## Read more
+
+- [GitHub security features and what's included](https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security)
+- [Scheduled workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+- [Dependabot options](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference)
+- [Pinning actions safely](https://docs.github.com/en/actions/reference/security/secure-use)
+- [osv-scanner configuration](https://google.github.io/osv-scanner/configuration/)
+- [NuGet package auditing](https://learn.microsoft.com/en-us/nuget/concepts/auditing-packages)

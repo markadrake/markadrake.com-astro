@@ -109,7 +109,7 @@
 		margin-left: -1px;
 		padding: 0.35rem 0 0.35rem 0.75rem;
 		border-left: 2px solid transparent;
-		color: color-mix(in srgb, var(--foreground) 62%, transparent);
+		color: var(--foreground-muted);
 		text-decoration: none;
 		transition: border-color 150ms ease, color 150ms ease;
 	}

@@ -1,10 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Posts from '../components/Posts.astro';
+import { site } from '../lib/site';
 ---
 
-<Layout title="Mark Drake – Web Development, Extended Reality, and More">
+<Layout title={site.title}>
 
+	<h1 class="visually-hidden">Posts by Mark Drake</h1>
 	<Posts />
 
 </Layout>

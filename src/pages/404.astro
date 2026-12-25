@@ -1,0 +1,37 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { formatDate, posts } from "../lib/posts";
+
+const latest = posts.slice(0, 3);
+---
+
+<Layout title="Page Not Found" noindex>
+	<h1 class="heading">Page not found</h1>
+	<p>This page doesn't exist, or it has moved. You can <a href="/">browse all posts</a> or start with one of the latest.</p>
+
+	<h2 class="subheading">Latest posts</h2>
+	<ul>
+		{latest.map(({ url, frontmatter }) =>
+			<li>
+				<a href={url}>{frontmatter.title}</a>
+				<time datetime={frontmatter.published}>{formatDate(frontmatter.published)}</time>
+			</li>
+		)}
+	</ul>
+</Layout>
+
+<style>
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		margin-bottom: 1.25rem;
+	}
+
+	time {
+		font-size: var(--font-size-small);
+	}
+</style>

@@ -1,37 +1,40 @@
 ---
-import { capitalCase } from "case-anything";
+/*
+	Follows the W3C breadcrumb pattern (https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/).
+	Small screens have no room for the page title, so they get the parent as a back link.
+*/
+export interface Props {
+	title: string;
+	parentLabel: string;
+}
 
-const pathSegments = new URL(Astro.request.url).pathname.split("/").filter(Boolean);
+const { title, parentLabel } = Astro.props;
 ---
 
 <nav aria-label="Breadcrumb">
 	<ol>
-		<li><a href="/">Home</a></li>
-		{pathSegments.map((segment, index) =>
-			<li>
-				<span aria-hidden="true">/</span>
-				<span aria-current={index === pathSegments.length - 1 ? "page" : undefined}>
-					{capitalCase(segment, { keepSpecialCharacters: false })}
-				</span>
-			</li>
-		)}
+		<li class="parent">
+			<a href="/">
+				<svg class="back" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+				{parentLabel}
+			</a>
+		</li>
+		<li class="current">
+			<svg class="separator" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+			<span class="title" aria-current="page" title={title}>{title}</span>
+		</li>
 	</ol>
 </nav>
 
 <style lang="scss">
 	nav {
-		overflow: hidden;
-		color: var(--foreground);
-		font-size: 0.75rem;
+		font-size: 0.8rem;
 		line-height: 1.25;
-		opacity: 0.68;
 	}
 
 	ol {
 		display: flex;
 		align-items: center;
-		gap: 0.4rem;
-		min-width: 0;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -40,25 +43,83 @@ const pathSegments = new URL(Astro.request.url).pathname.split("/").filter(Boole
 
 	li {
 		display: flex;
-		min-width: 0;
-		gap: 0.4rem;
+		align-items: center;
 		margin: 0;
 		font-size: inherit;
 		line-height: inherit;
+	}
 
-		&:last-child {
-			overflow: hidden;
+	.parent {
+		flex: none;
+	}
+
+	.current {
+		flex: 0 1 auto;
+		min-width: 0;
+	}
+
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		min-height: 2.75rem;
+		border-radius: 0.2rem;
+		color: var(--foreground-muted);
+		text-underline-offset: 0.25em;
+
+		&:visited {
+			color: var(--foreground-muted);
+		}
+
+		&:hover {
+			color: var(--foreground);
+			text-decoration: underline;
 		}
 	}
 
-	[aria-current="page"] {
+	svg {
+		flex: none;
+		width: 1rem;
+		height: 1rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.75;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.back {
+		display: none;
+	}
+
+	.separator {
+		margin-inline: 0.4rem;
+		color: var(--foreground-muted);
+	}
+
+	.title {
 		overflow: hidden;
 		font-weight: 700;
 		text-overflow: ellipsis;
 	}
 
-	a,
-	a:visited {
-		color: inherit;
+	@media (max-width: 39.99999rem) {
+		nav {
+			font-size: 0.9rem;
+		}
+
+		a {
+			padding-right: 0.75rem;
+		}
+
+		.back {
+			display: block;
+			margin-left: -0.25rem;
+		}
+
+		/* The title is the page heading, so nothing is lost by hiding it here. */
+		.current {
+			display: none;
+		}
 	}
 </style>

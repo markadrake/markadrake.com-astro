@@ -3,13 +3,19 @@ import Breadcrumbs from "./Breadcrumbs.astro";
 import { svg as linkedinSvg } from "thesvg/linkedin";
 import { variants as youtubeVariants } from "thesvg/youtube";
 
+export interface Props {
+	title: string;
+	parentLabel: string;
+}
+
+const { title, parentLabel } = Astro.props;
 const showYouTubeSocial = false;
-const showBreadcrumbs = new URL(Astro.request.url).pathname !== "/";
+const showBreadcrumbs = Astro.url.pathname !== "/";
 ---
 
 <header>
 	<div class="breadcrumb-slot">
-		{showBreadcrumbs && <Breadcrumbs />}
+		{showBreadcrumbs && <Breadcrumbs title={title} parentLabel={parentLabel} />}
 	</div>
 
 	<div class="identity-cluster" transition:persist="identity-cluster">
@@ -59,7 +65,6 @@ header {
 
 .breadcrumb-slot {
 	min-width: 0;
-	overflow: hidden;
 }
 
 .identity-cluster {

@@ -1,6 +1,7 @@
 ---
 layout: "./../../../layouts/Post.astro"
 title: "Custom Umbraco Property Editor Tutorial: Character Counts"
+description: "Build a custom Umbraco 7 property editor that counts down the characters left as content authors type, and stops them at the limit."
 published: "2015-01-22"
 tags: [ "Umbraco 7" ]
 ---
@@ -9,9 +10,9 @@ import Gist from "./../../../components/Gist.astro";
 
 <img src="/assets/count.a7dd8036.gif" alt="Add character counts to Umbraco Text Fields"/>
 
-Today we will **create a custom Umbraco Property Editor**. This custom property editor adds a character counter to a <span style="color: #ff6600;">Textstring</span> or <span style="color: #ff6600;">Textbox</span> field. As you type, the character counter will countdown from the max value (we’ll assign that) to 0. Once it reaches 0, it will prevent any further entry. We found this to be most useful when setting up our <span style="color: #339966;">SEO Metadata Document Type</span> since it houses a few properties we needed to limit the character count on.
+Today we will **create a custom Umbraco Property Editor**. This custom property editor adds a character counter to a <span class="data-type">Textstring</span> or <span class="data-type">Textbox</span> field. As you type, the character counter will countdown from the max value (we’ll assign that) to 0. Once it reaches 0, it will prevent any further entry. We found this to be most useful when setting up our <span class="document-type">SEO Metadata Document Type</span> since it houses a few properties we needed to limit the character count on.
 
-I’ve added a coloring convention to this blog post &amp; I will try to follow it throughout my Umbraco related tutorials. <span style="color: #ff6600;">Data Types will be in orange</span> &amp; <span style="color: #339966;">Document Types will be in green</span>.
+I’ve added a coloring convention to this blog post &amp; I will try to follow it throughout my Umbraco related tutorials. <span class="data-type">Data Types will be in orange</span> &amp; <span class="document-type">Document Types will be in green</span>.
 
 You can skip all of this and <a href="https://gist.github.com/markadrake/ab2ab70b39aac1be53baf748991e2d85">just view the source in the Gist below</a>, if you like. (The original GitHub repo for this project no longer exists; the Gist is the only surviving copy of the source.)
 
@@ -19,7 +20,7 @@ You can skip all of this and <a href="https://gist.github.com/markadrake/ab2ab70
 
 - Yes - you can add a description for your content authors to “please only type 50 characters”. And I recommend you still do!
 - Yes - you can add a regular expression to limit the amount of characters typed into the field. And I recommend you still do this too!
-Where I feel Umbraco falls short is in the experience for the content author. When a regex is entered for validation there is barely any feedback given to the user why what they have entered is wrong. And the validation is re-active instead of pro-active. It only updates after the user has entered in bad data. The solution: <span style="color: #ff6600;">a custom data type</span> that provides immediate feedback to the content author! And it will be configured to use the property editor we are making today.
+Where I feel Umbraco falls short is in the experience for the content author. When a regex is entered for validation there is barely any feedback given to the user why what they have entered is wrong. And the validation is re-active instead of pro-active. It only updates after the user has entered in bad data. The solution: <span class="data-type">a custom data type</span> that provides immediate feedback to the content author! And it will be configured to use the property editor we are making today.
 
 ## So let’s create our custom property editor.
 
@@ -82,7 +83,7 @@ Note that after uploading these files to your web server, you may need to recycl
 
 ### Add The Data Type to a Document Type
 
-This is easy enough - find the <span style="color: #008000;">document type</span> you want to use this field in and add new property. For the **type** you’ll want to choose our new data type <span style="color: #ff6600;">Textbox with Character Count</span>.
+This is easy enough - find the <span class="document-type">document type</span> you want to use this field in and add new property. For the **type** you’ll want to choose our new data type <span class="data-type">Textbox with Character Count</span>.
 
 **Important:** You can also update any existing property to use this field. Just remember that whatever data is stored in the field already will be truncated next time you go to edit it.
 
@@ -90,9 +91,9 @@ This is easy enough - find the <span style="color: #008000;">document type</span
 
 One step ahead of you! I’ve built in an override capability into the Angular Controller. It’s really easy to use, but it relies on a regular expression.
 
-When we created the <span style="color: #ff6600;">data type</span> we set a **default maximum** value. Instead of creating various data types for everyone character amount we want, I’ve decided to **read the description field** and if a number is found, this number will override the default value. Pretty simple!
+When we created the <span class="data-type">data type</span> we set a **default maximum** value. Instead of creating various data types for everyone character amount we want, I’ve decided to **read the description field** and if a number is found, this number will override the default value. Pretty simple!
 
-Here is an example. In the screenshot you’ll see two properties I’ve defined. They both use <span style="color: #ff6600;">Textbox with Character Count</span>, but one has the **Description** filled out.
+Here is an example. In the screenshot you’ll see two properties I’ve defined. They both use <span class="data-type">Textbox with Character Count</span>, but one has the **Description** filled out.
 
 <img src="/assets/editingproperties.355f8f98.png" alt="Umbraco - Editing Properties"/>
 

@@ -1,42 +1,24 @@
 ---
-import moment from "moment";
+import { formatDate, posts } from "../lib/posts";
 
-// Find all posts
-const postModules = import.meta.glob("./../pages/posts/**/*.mdx", { eager: true });
-const allPosts = Object.values(postModules).filter(post => !post.frontmatter.draft);
-
-// Sort the posts by published data
-allPosts.sort((a, b) => 
-	b.frontmatter.published.localeCompare(a.frontmatter.published)
-);
-
-// Organize by calendar year
-let postsByYear = {};
-allPosts.map(post => {
-	const year = post.frontmatter.published.substr(0, 4);
-	if(postsByYear[year]) {
-		postsByYear[year].push(post);
-	} else {
-		postsByYear[year] = [post];
-	}
-});
+const postsByYear = Map.groupBy(posts, ({ frontmatter }) => frontmatter.published.slice(0, 4));
 ---
 
-{Object.keys(postsByYear).sort((a, b) => b - a).map((key) => 
+{[...postsByYear].map(([year, yearPosts]) =>
 
 	<div class="calendar-year">
 
-		<p class="billboard">{key}</p>
+		<h2 class="billboard">{year}</h2>
 
 		<ul>
-			{postsByYear[key].map((post) =>
+			{yearPosts.map((post) =>
 				<li>
 					<a href={post.url}>
 						<span class="subheading">
 							{post.frontmatter.title}
 						</span>
-						<time datetime={new Date(post.frontmatter.published).toUTCString()}>
-							{moment(new Date(post.frontmatter.published)).utc().format("MMMM Do, YYYY")}
+						<time datetime={post.frontmatter.published}>
+							{formatDate(post.frontmatter.published)}
 						</time>
 					</a>
 				</li>
@@ -57,7 +39,8 @@ allPosts.map(post => {
 	}
 
 	.billboard {
-		color: var(--borders);
+		margin-bottom: 1em;
+		color: var(--foreground-faint);
 		position: sticky;
 		top: 0;
 	}
@@ -99,7 +82,6 @@ allPosts.map(post => {
 
 	time {
 		display: block;
-		// color: var(--borders);
 	}
 
 	/* Larger screens only */

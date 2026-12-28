@@ -17,6 +17,9 @@ export default defineConfig({
     markdown: {
         processor: unified({ remarkPlugins: [remarkAlert] })
     },
+    redirects: {
+        "/posts": "/"
+    },
     output: "server",
     adapter: netlify({
         dist: new URL("./dist/", import.meta.url)

@@ -2,6 +2,18 @@
 
 Astro website for Mark Drake's personal website.
 
+## Posts
+
+Each post is an MDX file in `src/pages/posts/<slug>/`. Its frontmatter needs `title`,
+`description` (up to about 155 characters, used by search engines and link previews),
+`published`, and `tags`.
+
+The build creates a 1200 x 630 share image for every post at `/og/<slug>.png` from its title,
+year, and tags. The design lives in `src/lib/og-image.ts`. Search and social tags are in
+`src/components/Seo.astro`.
+
+To hide a draft, start its folder name with an underscore.
+
 ## Code blocks
 
 Markdown and MDX code fences are rendered with Expressive Code. Include a language after

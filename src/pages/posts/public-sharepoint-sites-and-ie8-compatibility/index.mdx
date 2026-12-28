@@ -1,11 +1,12 @@
 ---
 layout: "./../../../layouts/Post.astro"
 title: "Public SharePoint Sites and IE8 Compatibility"
+description: "Serve IE8 polyfills and the X-UA-Compatible tag only when they're needed on public SharePoint 2010 sites, using one master page instead of two."
 published: "2013-11-21"
 tags: [ "SharePoint 2010" ]
 ---
 
-<a href="http://get-spblog.com/2012/05/23/html5-sp2010/">Removing the X-UA-Compatible tag from a SharePoint 2010 can have a lot of nuisances</a>. This tag is there to force newer versions of IE to render the site in IE8 mode to avoid issues with new standards or updates mainly to the JS engine. But at the same time, it forces newer versions of Internet Explorer – that already support media queries and html5 elements, to render in IE8 mode and require the use of polyfills to implement the responsive design. This requires additional resources (polyfills) to be requested, downloaded, rendered, and executed – to implement something that is otherwise supported natively by the browser.
+<a href="https://web.archive.org/web/20140705101551/http://get-spblog.com/2012/05/23/html5-sp2010/">Removing the X-UA-Compatible tag from a SharePoint 2010 can have a lot of nuisances</a>. This tag is there to force newer versions of IE to render the site in IE8 mode to avoid issues with new standards or updates mainly to the JS engine. But at the same time, it forces newer versions of Internet Explorer – that already support media queries and html5 elements, to render in IE8 mode and require the use of polyfills to implement the responsive design. This requires additional resources (polyfills) to be requested, downloaded, rendered, and executed – to implement something that is otherwise supported natively by the browser.
 
 ## Don’t Serve if it’s Not Needed
 

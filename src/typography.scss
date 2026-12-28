@@ -6,6 +6,8 @@ html {
 	font-size: 18px;
 	background-color: var(--background);
 	color: var(--foreground);
+	/* Long file names, URLs and code terms wrap instead of widening the page. */
+	overflow-wrap: break-word;
 }
 
 h1, h2, h3, h4, h5, h6,
@@ -33,6 +35,11 @@ li {
 	margin-bottom: 0.75rem;
 }
 
+/* Let narrow table columns break long terms too. */
+th, td {
+	overflow-wrap: anywhere;
+}
+
 a {
 	color: var(--foreground-link);
 	text-decoration: none;
@@ -42,9 +49,49 @@ a {
 	}
 }
 
+/* Links inside running text need more than color to stand out. */
+:where(main) :where(p, td, dd, blockquote, article li) a {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+
+	&:hover {
+		text-decoration-thickness: 2px;
+	}
+}
+
+:focus-visible {
+	outline: 2px solid var(--foreground-link);
+	outline-offset: 2px;
+}
+
+::selection {
+	background: var(--foreground-link);
+	color: var(--background);
+}
+
 /*
 	Styles
 */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Umbraco posts color-code these two terms. */
+.data-type {
+	color: var(--data-type);
+}
+
+.document-type {
+	color: var(--document-type);
+}
+
 .billboard {
 	font-size: 4.5rem;
 	font-weight: bold;
@@ -89,5 +136,5 @@ blockquote {
 	margin: var(--margin) 0;
 	padding: 1rem 0 0.01px 2rem;
 	border-left: 3px solid var(--borders);
-	opacity: 0.666;
+	color: var(--foreground-muted);
 }

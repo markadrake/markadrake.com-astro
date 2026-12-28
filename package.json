@@ -13,21 +13,25 @@
     "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/mdx": "^7.0.8",
     "@astrojs/netlify": "^8.3.0",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.3",
     "@astrojs/svelte": "^9.1.7",
     "@expressive-code/plugin-line-numbers": "^0.44.1",
+    "@fontsource/open-sans": "^5.3.1",
     "astro": "^7.5.3",
     "astro-expressive-code": "^0.44.1",
     "case-anything": "^2.1.11",
     "moment": "^2.31.0",
     "remark-github-blockquote-alert": "^2.1.0",
     "sass": "^1.62.1",
+    "satori": "^0.67.1",
+    "sharp": "^0.35.6",
     "svelte": "^5.56.8",
     "thesvg": "^3.2.15",
     "typescript": "^6.0.3"
   },
   "overrides": {
-    "sharp": "^0.35.6",
+    "sharp": "$sharp",
     "@netlify/zip-it-and-ship-it": {
       "glob": "^14.0.6",
       "minimatch": "^11.0.8"
